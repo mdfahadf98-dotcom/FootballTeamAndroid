@@ -1,7 +1,10 @@
 
 name: Extract Android Project
 
-on:
+'on':
+  push:
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
@@ -24,11 +27,11 @@ jobs:
           unzip -q "$ZIP_FILE" -d /tmp/project
           cp -R /tmp/project/. .
 
-      - name: Save extracted files
+      - name: Commit extracted files
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add .
-          git commit -m "Extract Android project files" || echo "No changes"
+          git commit -m "Extract Android project" || exit 0
           git push
           
